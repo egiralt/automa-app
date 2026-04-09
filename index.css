@@ -1,0 +1,172 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode Variables */
+  --bg-primary: #f8fafc; /* slate-50 */
+  --bg-secondary: #ffffff; /* white */
+  --text-primary: #0f172a; /* slate-900 */
+  --text-secondary: #475569; /* slate-600 */
+  --border-color: #e2e8f0; /* slate-200 */
+  --panel-bg: #ffffff;
+  --grid-color: rgba(16, 185, 129, 0.03);
+}
+
+.dark {
+  /* Dark Mode Variables */
+  --bg-primary: #020202; /* Rich Dark */
+  --bg-secondary: #0f172a; /* slate-900 */
+  --text-primary: #f1f5f9; /* slate-100 */
+  --text-secondary: #cbd5e1; /* slate-300 */
+  --border-color: rgba(255, 255, 255, 0.1);
+  --panel-bg: #1e293b;
+  --grid-color: rgba(16, 185, 129, 0.07);
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-secondary)] font-mono selection:bg-emerald-500/30 selection:text-emerald-800 dark:selection:text-emerald-100 transition-colors duration-300;
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* Global Headings */
+  h1 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    @apply uppercase tracking-widest text-[var(--text-primary)];
+  }
+
+  h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-widest text-[var(--text-primary)];
+  }
+}
+
+@layer components {
+  /* Neon Text Effect - Visible mostly in dark mode */
+  .glow-text {
+    @apply dark:text-shadow-[0_0_10px_currentColor];
+  }
+  
+  /* 
+     STANDARD PANEL: Adapts to Light/Dark
+     Light: White bg, subtle border, soft shadow
+     Dark: Dark bg, white/10 border, no shadow (or subtle glow)
+  */
+  .cyber-panel {
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none transition-all duration-200;
+  }
+
+  .cyber-panel-hover:hover {
+    @apply border-emerald-500/50 shadow-md dark:shadow-emerald-900/10 -translate-y-0.5;
+  }
+
+  /* 
+     GLASS PANEL: Used for HUDs/Overlays
+  */
+  .cyber-glass {
+    @apply bg-white/80 dark:bg-[#050505]/85 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-xl;
+  }
+
+  /* Inputs */
+  .cyber-input {
+    @apply bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-mono text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition-colors placeholder-slate-400 dark:placeholder-slate-600;
+  }
+
+  /* Buttons */
+  .cyber-button {
+    @apply bg-emerald-600 text-white hover:bg-emerald-500 font-bold uppercase tracking-wider transition-all duration-300 rounded-lg shadow-md shadow-emerald-900/20 hover:shadow-emerald-500/20 border border-transparent;
+  }
+  
+  .cyber-button-secondary {
+    @apply bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 uppercase tracking-wider transition-all rounded-lg;
+  }
+}
+
+/* Font Definitions */
+.font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+/* Scrollbar - Refined */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* slate-300 for light */
+  border-radius: 3px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155; /* slate-700 for dark */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Custom Range Slider */
+input[type=range] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%; 
+  background: #10b981;
+  border: 2px solid #fff;
+  margin-top: -6px;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  background: #e2e8f0; /* Light mode track */
+  border-radius: 2px;
+}
+.dark input[type=range]::-webkit-slider-runnable-track {
+  background: #334155; /* Dark mode track */
+}
+
+/* Cyber Grid Background - DISABLED */
+.cyber-grid {
+  display: none;
+}

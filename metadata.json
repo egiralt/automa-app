@@ -1,0 +1,5 @@
+{
+  "name": "Automa App",
+  "description": "Simulador de estrategia de contenidos que utiliza el método de Montecarlo para optimizar la frecuencia de publicaciones basándose en métricas de Google Analytics.",
+  "requestFramePermissions": []
+}
